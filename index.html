@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EZAR RADITIA · PORTFOLIO</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+
+<!-- Background art layers -->
+<div id="bg" aria-hidden="true">
+  <div class="bg-layer" id="bg-stripes"></div>
+  <svg class="bg-star" style="left:6%;top:8%;width:26vmax;height:26vmax" viewBox="0 0 100 100">
+    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#000"/>
+  </svg>
+  <svg class="bg-star s2" style="right:4%;bottom:6%;width:34vmax;height:34vmax" viewBox="0 0 100 100">
+    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#fff"/>
+  </svg>
+  
+  <!-- VIDEO JOKER -->
+  <video id="joker-vid" autoplay loop muted playsinline oncanplay="document.body.classList.add('has-art-home')">
+    <source src="assets/joker.mp4" type="video/mp4">
+  </video>
+
+  <img class="menu-art" id="art-projects" src="assets/menus/projects.jpg" alt=""
+       onload="document.body.classList.add('has-art-projects')" onerror="this.remove()">
+  <img class="menu-art" id="art-skills" src="assets/menus/skills.jpg" alt=""
+       onload="document.body.classList.add('has-art-skills')" onerror="this.remove()">
+  <img class="menu-art" id="art-about" src="assets/menus/about.jpg" alt=""
+       onload="document.body.classList.add('has-art-about')" onerror="this.remove()">
+  <img class="menu-art" id="art-contact" src="assets/menus/contact.jpg" alt=""
+       onload="document.body.classList.add('has-art-contact')" onerror="this.remove()">
+
+  <div class="bg-layer" id="bg-halftone"></div>
+  <div class="bg-layer" id="bg-vignette"></div>
+</div>
+
+<!-- Screen transition wipe -->
+<div id="wipe" aria-hidden="true">
+  <div class="pane p3"></div>
+  <div class="pane p2"></div>
+  <div class="pane p1"></div>
+  <div class="flash"></div>
+</div>
+
+<!-- Custom animated cursor + select sound -->
+<div id="cursor" aria-hidden="true"></div>
+<audio id="sfx-select" src="assets/sfx/select.mp3" preload="auto"></audio>
+
+<div id="shell">
+  <div id="hud-top">
+    <div class="hud-tag">Portfolio // EZAR RADITIA </div>
+    <div class="hud-tag alt">Jakarta · Electrical Engineering Student</div>
+  </div>
+
+  <div id="stage">
+
+    <!-- HOME -->
+    <section class="screen active" id="screen-home" aria-label="Main menu">
+      <div id="intro-eyebrow">Take a look at my work</div>
+      <h1 id="big-name">
+        <span class="ransom" data-ransom="EZAR"></span>
+        <span class="ransom" data-ransom="RADITIA"></span>
+      </h1>
+      <p id="tagline">
+       Electrical Engineering undergraduate at Universitas Pertamina. Passionate about hardware systems, embedded technology, and crafting clean digital workflows. Bridging the gap between hands-on engineering and modern tech development to build innovative solutions.
+      </p>
+      <nav id="menu" aria-label="Sections">
+        <button class="menu-item sel" data-target="projects">
+          <span class="ransom" data-ransom="PROJECTS"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="skills">
+          <span class="ransom" data-ransom="SKILLS"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="about">
+          <span class="ransom" data-ransom="ABOUT"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="contact">
+          <span class="ransom" data-ransom="CONTACT"></span><span class="cursor-mark">◀</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="screen sub" id="screen-projects" aria-label="Projects">
+      <div class="screen-head"><span class="ransom" data-ransom="PROJECTS"></span></div>
+      <button class="back-hint" data-back>ESC · Back</button>
+
+      <div class="grid-label"><span class="bar"></span>Academic Projects</div>
+      <div id="academic-grid" class="grid"></div>
+
+      <div class="grid-label"><span class="bar"></span>Certifications</div>
+      <div id="certs-grid" class="grid"></div>
+
+      <div class="grid-label"><span class="bar"></span>Game Modding</div>
+      <div id="modding-grid" class="grid"></div>
+
+      <div class="grid-label"><span class="bar"></span>All repositories</div>
+      <div id="repo-status">Contacting GitHub…</div>
+      <div id="repo-grid" class="grid"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="screen sub" id="screen-skills" aria-label="Skills">
+      <div class="screen-head"><span class="ransom" data-ransom="SKILLS"></span></div>
+      <button class="back-hint" data-back>ESC · Back</button>
+      <div id="skills-body"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="screen sub align-right" id="screen-about" aria-label="About">
+      <div class="screen-head"><span class="ransom" data-ransom="ABOUT"></span></div>
+      <button class="back-hint" data-back>ESC · Back</button>
+      <div class="paper">
+        <figure class="about-photo">
+          <img src="assets/me.jpg" alt="Ezar Raditia" onerror="this.parentElement.remove()">
+          <figcaption>Ezar · Jakarta</figcaption>
+        </figure>
+        <p class="quote">Yusuke Kitagawa wrote that <em>"The greatest mask is the one you wear so long you forget it's there."</em></p>
+        <br>
+        <p>An undergraduate Electrical Engineering student at Universitas Pertamina, currently stepping into my second year and building a solid foundation in core engineering principles. Fascinated by how electrical systems, hardware components, and physical circuits work from the ground up, I am eager to transition from foundational coursework into practical, hands-on projects.</p>
+        <br>
+        <p>Alongside my academic journey in engineering, I have a strong enthusiasm for digital workflows, graphic design, and creative media editing. Whether it is layouting visual assets, managing software tools, or exploring how digital applications operate behind the scenes, I enjoy experimenting with technology and creative media to solve practical challenges.</p>
+        <br>
+        <p>There is a unique kind of satisfaction that comes from troubleshooting a stubborn problem from scratch until everything finally runs seamlessly. Driven by curiosity and a hands-on mindset, I am constantly learning new tools, taking on technical challenges step-by-step, and striving to grow into a capable engineer who understands both the technical depth and the creative execution of modern systems.</p>
+      </div>
+      <a class="cv-btn" href="assets/cv/Ezar_Raditia_CV.pdf" download="Ezar_Raditia_CV.pdf">
+        <span>⬇ Download my CV (PDF)</span>
+      </a>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="screen sub align-right" id="screen-contact" aria-label="Contact">
+      <div class="screen-head"><span class="ransom" data-ransom="CONTACT"></span></div>
+      <button class="back-hint" data-back>ESC · Back</button>
+      <div class="paper" style="max-width:620px">
+        <p>Still learning and exploring the world of <strong>electrical engineering and tech</strong>! Whether you want to chat about hardware, collaborate on a project, or just say hi, feel free to drop a message above or catch me here:</p>
+      </div>
+      <div class="contact-list">
+        <a class="contact-chip" href="https://mail.google.com/mail/?view=cm&fs=1&to=ezarraditiap@gmail.com" target="_blank" rel="noopener"><span>Email ✉</span></a>
+        <a class="contact-chip" href="https://www.linkedin.com/in/ezar-raditia-pratama-siregar-7b0a09361/" target="_blank" rel="noopener"><span>LinkedIn ↗</span></a>
+        <a class="contact-chip" href="https://github.com/ezarraditiap-prog" target="_blank" rel="noopener"><span>GitHub ↗</span></a>
+        <a class="contact-chip" href="https://www.instagram.com/ezr.srgg/" target="_blank" rel="noopener"><span>Instagram ↗</span></a>
+        <a class="contact-chip" href="assets/cv/Ezar_Raditia_CV.pdf" download="Ezar_Raditia_CV.pdf"><span>CV ⬇</span></a>
+      </div>
+
+      <form id="contact-form" class="paper" style="max-width:620px" novalidate>
+        <div class="form-head">Send me a message</div>
+        <label class="field">
+          <span>Name</span>
+          <input type="text" name="name" required maxlength="100" autocomplete="name">
+        </label>
+        <label class="field">
+          <span>Your email</span>
+          <input type="email" name="email" required maxlength="150" autocomplete="email">
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea name="message" required rows="5" maxlength="3000"></textarea>
+        </label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+        <div class="form-foot">
+          <button type="submit" class="cv-btn form-send"><span>Send it ➤</span></button>
+          <div id="form-status" role="status"></div>
+        </div>
+      </form>
+    </section>
+
+  </div>
+
+  <div id="hud-bottom">
+    <span><span class="key">↑↓</span>Select</span>
+    <span><span class="key">Enter</span>Confirm</span>
+    <span><span class="key">Esc</span>Back</span>
+    <span style="margin-left:auto;opacity:.8" id="clock"></span>
+  </div>
+</div>
+
+<!-- ==================== CUSTOM IMAGE MUSIC PLAYER ==================== -->
+<button id="music-trigger-btn" aria-label="Toggle Music Player">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="#e60012">
+    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+  </svg>
+</button>
+
+<div id="custom-music-player">
+  
+  <!-- GAMBAR BACKGROUND BUATAN ANDA DARI CANVA -->
+  <img src="assets/menus/bg-music.png" alt="Music Player" class="cmp-bg">
+  
+  <!-- KONTEN TEKS & TOMBOL (Akan ditimpa di atas gambar hitam) -->
+  <div class="cmp-overlay">
+    
+    <div class="cmp-top-row">
+      <!-- Tombol Play -->
+      <div id="play-pause-btn" class="cmp-play-btn">
+        <svg id="play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="pause-icon" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </div>
+
+      <!-- Judul & Artis -->
+      <div class="cmp-info">
+        <div id="track-title" class="cmp-title">JUDUL LAGU</div>
+        <div id="track-artist" class="cmp-artist">Nama Artis</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar & Next/Prev -->
+    <div class="cmp-bottom-row">
+      <button id="btn-play-prev" class="cmp-nav">◀</button>
+      <span id="current-time">0:00</span>
+      <input type="range" id="seek-bar" value="0" min="0" max="100" step="0.1">
+      <span id="total-time">0:00</span>
+      <button id="btn-play-next" class="cmp-nav">▶</button>
+    </div>
+
+  </div>
+</div>
+
+<audio id="bgm-player" src=""></audio>
+
+<!-- MVC Scripts -->
+<script src="js/model.js" defer></script>
+<script src="js/view.js" defer></script>
+<script src="js/controller.js" defer></script>
+</body>
+</html>
